@@ -29,6 +29,8 @@ owner permits downloading). Built with **PySide6 (Qt) + yt-dlp + FFmpeg**.
 ```
 tubefetch/
   run.py               # dev launcher  →  python run.py
+  Run-TubeFetch.bat    # double-click Windows launcher
+  Run-TubeFetch.ps1    # Windows setup + launcher script
   requirements.txt
   pyproject.toml
   installer.spec       # PyInstaller build
@@ -47,36 +49,30 @@ tubefetch/
   tests/               # pytest, no network (yt-dlp mocked where needed)
 ```
 
-## Installation (Windows / macOS / Linux)
+## Run on Windows (easy setup)
 
-Requires **Python 3.10+**.
+1. Extract the full ZIP.
+2. Open PowerShell in the extracted `TubeFetch-main` project folder. Do not `cd tubefetch` again; this is already the project root.
+3. Double-click `Run-TubeFetch.bat`. Or copy and run this command in PowerShell:
 
-```bash
-cd tubefetch
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-# source .venv/bin/activate
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-TubeFetch.ps1
+   ```
 
-pip install -r requirements.txt
-```
+The launcher finds a usable Python 3.10+ or downloads the official Python 3.14.11 installer if Python is missing. It verifies the installer checksum, creates the project `.venv`, installs the required packages, and opens TubeFetch. The first run needs an internet connection and can take a few minutes. Later runs use the existing environment. No administrator access, manual `pip`, or separate FFmpeg install is needed.
 
-**FFmpeg** is required for video+audio merging and MP3/M4A conversion. TubeFetch looks for it in
-this order: `Settings → FFmpeg binary` path, system `PATH`, then the `imageio-ffmpeg` bundled
-binary (installed automatically via requirements). To install system-wide:
+## Manual setup (macOS / Linux)
 
-- Windows: `winget install Gyan.FFmpeg` (or `choco install ffmpeg`)
-- macOS: `brew install ffmpeg`
-- Ubuntu/Debian: `sudo apt install ffmpeg`
-
-## Run (development)
+Requires Python 3.10 or newer:
 
 ```bash
-python run.py
-# or
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m app
 ```
+
+`imageio-ffmpeg` supplies FFmpeg for merging and audio conversion. You may set a system FFmpeg path in **Settings** if you prefer.
 
 ## Usage
 
@@ -91,8 +87,8 @@ python -m app
 ## Build a standalone executable
 
 ```bash
-pip install -r requirements.txt
-python -m PyInstaller installer.spec --noconfirm
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python -m PyInstaller installer.spec --noconfirm
 # → dist/TubeFetch/TubeFetch.exe  (Windows)
 #    dist/TubeFetch/TubeFetch      (macOS/Linux)
 ```
@@ -103,7 +99,8 @@ otherwise the `imageio-ffmpeg` binary is used — no credentials or tokens are e
 ## Tests
 
 ```bash
-python -m pytest tests -v
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python -m pytest tests -v
 ```
 
 28 tests covering URL validation, filename safety, format-spec building, config/history
@@ -172,3 +169,4 @@ pip install -U yt-dlp
 
 MIT — see LICENSE (add one if distributing). You are responsible for complying with
 YouTube's Terms and applicable copyright law.
+
