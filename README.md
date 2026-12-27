@@ -52,7 +52,7 @@ tubefetch/
 ## Run on Windows (easy setup)
 
 1. Extract the full ZIP.
-2. Open PowerShell in the extracted `TubeFetch-main` project folder. Do not `cd tubefetch` again; this is already the project root.
+2. Open PowerShell in the extracted `TubeFetch-main` project folder. Use the folder containing `Run-TubeFetch.bat` and `Run-TubeFetch.ps1`.
 3. Double-click `Run-TubeFetch.bat`. Or copy and run this command in PowerShell:
 
    ```powershell
